@@ -6,3 +6,8 @@ uvicorn
 sqlalchemy
 pydantic
 pandas
+pypdf 
+python-docx 
+langchain-text-splitters 
+sentence-transformers 
+chromadb
