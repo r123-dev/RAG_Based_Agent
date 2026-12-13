@@ -11,3 +11,5 @@ python-docx
 langchain-text-splitters 
 sentence-transformers 
 chromadb
+tavily
+tavily-python
