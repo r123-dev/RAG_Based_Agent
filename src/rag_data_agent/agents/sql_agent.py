@@ -1,5 +1,5 @@
 from langchain_groq import ChatGroq
-
+from src.rag_data_agent.config.settings import groq_api_key
 from src.rag_data_agent.graph.state import AgentState
 
 # These functions should be implemented in your existing modules.
@@ -10,7 +10,7 @@ from src.rag_data_agent.tools.sql_tools import (
     execute_readonly_query
 )
 
-llm_model = ChatGroq(model="qwen/qwen3.8-27b", temperature=0)
+llm_model = ChatGroq(model="qwen/qwen3.8-27b", temperature=0, groq_api_key=groq_api_key)
 
 def sql_agent(state: AgentState) -> AgentState:
     question=state["question"]

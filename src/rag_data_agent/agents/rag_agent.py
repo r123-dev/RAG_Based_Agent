@@ -1,13 +1,13 @@
 
 from langchain_groq import ChatGroq
-
+from src.rag_data_agent.config.settings import groq_api_key
 from src.rag_data_agent.graph.state import AgentState
 from src.rag_data_agent.tools.retrieval_tools import (
     retrieve_documents
 )
 
 
-llm = ChatGroq(model="qwen/qwen3.8-27b", temperature=0)
+llm = ChatGroq(model="qwen/qwen3.8-27b", temperature=0, groq_api_key=groq_api_key)
 
 
 def rag_agent(state: AgentState) -> dict:

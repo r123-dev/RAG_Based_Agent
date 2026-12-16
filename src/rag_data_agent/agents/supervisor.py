@@ -1,7 +1,7 @@
 from typing import Literal
 from pydantic import BaseModel, Field
 from langchain_groq import ChatGroq
-
+from src.rag_data_agent.config.settings import groq_api_key
 
 
 from src.rag_data_agent.graph.state import AgentState
@@ -18,7 +18,7 @@ def Routing_decision(BaseModel):
         description="Why these agents are needed"
     )
 
-llm_model=ChatGroq(model="qwen/qwen3.8-27b", temperature=0)
+llm_model=ChatGroq(model="qwen/qwen3.8-27b", temperature=0, groq_api_key=groq_api_key)
 
 def supervisor_agent(state: AgentState) -> AgentState:
     question=state["question"]

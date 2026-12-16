@@ -13,3 +13,4 @@ sentence-transformers
 chromadb
 tavily
 tavily-python
+python-dotenv
