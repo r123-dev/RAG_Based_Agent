@@ -54,7 +54,6 @@ async def upload_file(
         with file_path.open("wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 
-        # Process file using ingestion pipeline
         result = process_uploaded_file(
             file_path=file_path,
             file_id=file_id,

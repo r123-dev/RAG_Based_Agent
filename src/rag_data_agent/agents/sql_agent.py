@@ -2,7 +2,6 @@ from langchain_groq import ChatGroq
 from src.rag_data_agent.config.settings import groq_api_key
 from src.rag_data_agent.graph.state import AgentState
 
-# These functions should be implemented in your existing modules.
 from src.rag_data_agent.databases.schema_inspector import (
     get_database_schema
 )

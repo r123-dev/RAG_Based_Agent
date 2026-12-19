@@ -15,7 +15,6 @@ def validation_agent(state: AgentState) -> dict:
     sql_result = state.get("sql_result")
     research_result = state.get("research_result", "")
 
-    # Choose the most appropriate available answer
     answer = (
         analysis
         or rag_answer

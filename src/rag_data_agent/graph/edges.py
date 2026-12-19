@@ -31,5 +31,4 @@ def route_after_agent(state: AgentState) -> str:
         if agent not in completed_agents:
             return agent
 
-    # All selected agents have completed.
     return "validation"

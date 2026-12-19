@@ -22,7 +22,6 @@ def chat_with_agent(request: QueryRequest):
 
     try:
 
-        # Initial graph state
         initial_state = {
             "question": request.question,
             "session_id": request.session_id,
@@ -51,14 +50,12 @@ def chat_with_agent(request: QueryRequest):
             "final_answer": ""
         }
 
-        # Conversation configuration
         config = {
             "configurable": {
                 "thread_id": request.session_id
             }
         }
 
-        # Execute LangGraph
         result = app.invoke(
             initial_state,
             config=config
@@ -86,7 +83,6 @@ def chat_with_agent(request: QueryRequest):
 
     except Exception as exc:
 
-        # Log exception server-side in production.
         raise HTTPException(
             status_code=500,
             detail="Unable to process the request."

@@ -24,13 +24,10 @@ def process_structured_file(
     else:
         raise ValueError("Unsupported file format")
 
-    # Clean DataFrame
     df = preprocess_dataframe(df)
 
-    # Generate dynamic table name
     table_name = f"dataset_{file_id.replace('-', '_')}"
 
-    # Create PostgreSQL table and insert records
     create_dynamic_table(
         df=df,
         table_name=table_name,

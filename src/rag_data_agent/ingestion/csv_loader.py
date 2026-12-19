@@ -10,7 +10,6 @@ def load_csv(file_path: str | Path) -> pd.DataFrame:
 
     file_path = Path(file_path)
 
-    # Check file existence
     if not file_path.exists():
         raise FileNotFoundError(
             f"CSV file not found: {file_path}"
@@ -19,7 +18,6 @@ def load_csv(file_path: str | Path) -> pd.DataFrame:
     if file_path.stat().st_size == 0:
         raise ValueError("CSV file is empty")
 
-    # Try common encodings
     encodings = ["utf-8-sig", "utf-8", "cp1252", "latin1"]
 
     for encoding in encodings:
@@ -46,7 +44,6 @@ def load_csv(file_path: str | Path) -> pd.DataFrame:
             "Unable to decode CSV file"
         )
 
-    # Validate DataFrame
     if df.empty:
         raise ValueError("CSV file has no records")
 

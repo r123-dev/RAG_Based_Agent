@@ -24,7 +24,6 @@ def retrieve_documents( query: str,k: int = 5,file_ids: list[str] | None = None)
        if collection.count() == 0:
         return []
 
-       # Generate embedding for the user's question.
        query_embedding = generate_embeddings([query])[0]
 
        where_filter = None
@@ -41,7 +40,6 @@ def retrieve_documents( query: str,k: int = 5,file_ids: list[str] | None = None)
                 }
             }
 
-    # Retrieve similar chunks.
        results = collection.query(
         query_embeddings=[query_embedding],
         n_results=min(k, collection.count()),

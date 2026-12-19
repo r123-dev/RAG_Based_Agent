@@ -46,7 +46,6 @@ def create_chart(
                 f"Chart value column must be numeric: {column}"
             )
 
-    # Prepare chart series.
     datasets = []
 
     for column in y_columns:

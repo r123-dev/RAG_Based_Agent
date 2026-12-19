@@ -14,3 +14,6 @@ chromadb
 tavily
 tavily-python
 python-dotenv
+streamlit
+requests
+plotly

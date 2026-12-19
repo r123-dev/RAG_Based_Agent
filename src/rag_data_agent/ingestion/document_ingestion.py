@@ -57,7 +57,6 @@ def process_document_file(
 
     extension = file_path.suffix.lower()
 
-    # STEP 1: Extract text
     if extension == ".pdf":
         extracted_text = extract_pdf_text(file_path)
 
@@ -72,7 +71,6 @@ def process_document_file(
             f"Unsupported document format: {extension}"
         )
 
-    # STEP 2: Split extracted text into chunks
     chunks = split_text_into_chunks(
         text=extracted_text,
         chunk_size=1000,
@@ -84,7 +82,6 @@ def process_document_file(
             "Document did not produce any text chunks."
         )
 
-    # STEP 3: Generate embeddings and store in ChromaDB
     stored_count = store_chunks(
         chunks=chunks,
         file_id=file_id,

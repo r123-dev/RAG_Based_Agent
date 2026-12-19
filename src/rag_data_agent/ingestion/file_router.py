@@ -37,7 +37,6 @@ def process_uploaded_file(
 
     extension = file_path.suffix.lower()
 
-    # CSV / Excel files
     if extension in STRUCTURED_EXTENSIONS:
 
         result = process_structured_file(
@@ -48,7 +47,6 @@ def process_uploaded_file(
 
         return result
 
-    # PDF / DOCX / TXT files
     elif extension in DOCUMENT_EXTENSIONS:
 
         result = process_document_file(

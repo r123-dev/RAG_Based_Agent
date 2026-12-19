@@ -73,7 +73,6 @@ def infer_sqlalchemy_type(series: pd.Series):
     Infer a SQLAlchemy column type from a Pandas Series.
     """
 
-    # Boolean must be checked before integer.
     if ptypes.is_bool_dtype(series):
         return Boolean()
 
@@ -100,8 +99,6 @@ def infer_sqlalchemy_type(series: pd.Series):
     if ptypes.is_timedelta64_dtype(series):
         return Text()
 
-    # Handle object columns, including columns containing Python dates
-    # or Decimal values.
     values = series.dropna()
 
     if not values.empty:
@@ -125,7 +122,6 @@ def infer_sqlalchemy_type(series: pd.Series):
         if sample_types.issubset({float, int}):
             return Float()
 
-    # Text is a safe fallback for mixed or unknown object columns.
     return Text()
 
 
@@ -174,23 +170,19 @@ def create_dynamic_table(
     if df.empty:
         raise ValueError("Cannot create a table from an empty DataFrame.")
 
-    # Only allow application-generated SQL identifiers.
     if not re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]*", table_name):
         raise ValueError("Invalid table name.")
 
     if len(table_name.encode("utf-8")) > 63:
         raise ValueError("Table name exceeds PostgreSQL's 63-byte limit.")
 
-    # Use a fresh metadata object for this dynamic table.
     metadata = MetaData()
 
-    # Clean and make uploaded column names unique.
     cleaned_columns = make_unique_column_names(df.columns)
 
     df = df.copy()
     df.columns = cleaned_columns
 
-    # Create SQLAlchemy column definitions dynamically.
     columns = []
 
     for column_name in df.columns:
@@ -204,7 +196,6 @@ def create_dynamic_table(
             )
         )
 
-    # Build the table definition.
     dynamic_table = Table(
         table_name,
         metadata,
@@ -212,11 +203,8 @@ def create_dynamic_table(
     )
 
     try:
-        # Create the table and insert records in the same transaction.
         connection = db.connection()
 
-        # checkfirst=False ensures an existing table raises an error
-        # instead of silently reusing it.
         dynamic_table.create(
             bind=connection,
             checkfirst=False,

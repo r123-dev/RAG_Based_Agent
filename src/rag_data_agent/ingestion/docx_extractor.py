@@ -20,14 +20,12 @@ def extract_docx_text(file_path: str | Path) -> str:
 
     extracted_content = []
 
-    # Extract paragraphs
     for paragraph in document.paragraphs:
         text = paragraph.text.strip()
 
         if text:
             extracted_content.append(text)
 
-    # Extract tables
     for table_index, table in enumerate(document.tables, start=1):
         extracted_content.append(
             f"\n[Table {table_index}]"

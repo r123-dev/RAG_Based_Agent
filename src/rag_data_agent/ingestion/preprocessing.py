@@ -16,24 +16,18 @@ def clean_column_name(column_name: str) -> str:
 
     column_name = str(column_name).strip().lower()
 
-    # Replace spaces and special characters with underscores
     column_name = re.sub(r"[^a-z0-9_]", "_", column_name)
 
-    # Replace multiple underscores with one
     column_name = re.sub(r"_+", "_", column_name)
 
-    # Remove underscores from beginning and end
     column_name = column_name.strip("_")
 
-    # Handle empty column names
     if not column_name:
         column_name = "column"
 
-    # PostgreSQL identifiers should not start with a number
     if column_name[0].isdigit():
         column_name = f"column_{column_name}"
 
-    # Avoid PostgreSQL's 63-byte identifier limit
     column_name = column_name[:63]
 
     return column_name
@@ -82,30 +76,17 @@ def preprocess_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     if df.empty:
         raise ValueError("Uploaded file contains no records")
 
-    # Work on a copy to avoid modifying the original DataFrame
     df = df.copy()
 
-    # ------------------------------------------------
-    # 1. Clean column names
-    # ------------------------------------------------
 
     df.columns = make_unique_columns(df.columns)
 
-    # ------------------------------------------------
-    # 2. Remove completely empty rows
-    # ------------------------------------------------
 
     df = df.dropna(how="all")
 
-    # ------------------------------------------------
-    # 3. Remove completely empty columns
-    # ------------------------------------------------
 
     df = df.dropna(axis=1, how="all")
 
-    # ------------------------------------------------
-    # 4. Remove leading/trailing spaces from strings
-    # ------------------------------------------------
 
     for column in df.columns:
 
@@ -119,21 +100,12 @@ def preprocess_dataframe(df: pd.DataFrame) -> pd.DataFrame:
                 else value
             )
 
-    # ------------------------------------------------
-    # 5. Convert Pandas missing values to None
-    # ------------------------------------------------
 
     df = df.replace({np.nan: None})
 
-    # ------------------------------------------------
-    # 6. Reset index
-    # ------------------------------------------------
 
     df = df.reset_index(drop=True)
 
-    # ------------------------------------------------
-    # 7. Final validation
-    # ------------------------------------------------
 
     if df.empty:
         raise ValueError("No valid records found after preprocessing")

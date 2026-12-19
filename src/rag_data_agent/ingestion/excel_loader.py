@@ -18,7 +18,6 @@ def load_excel(
 
     file_path = Path(file_path)
 
-    # Check file existence
     if not file_path.exists():
         raise FileNotFoundError(
             f"Excel file not found: {file_path}"
@@ -51,7 +50,6 @@ def load_excel(
             f"Unable to read Excel sheet: {e}"
         ) from e
 
-    # Validate DataFrame
     if df.empty:
         raise ValueError(
             "Selected Excel sheet has no records"
