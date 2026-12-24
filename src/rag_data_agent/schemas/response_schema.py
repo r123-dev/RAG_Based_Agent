@@ -40,8 +40,6 @@ class ValidationResult(BaseModel):
 
 class QueryResponse(BaseModel):
 
-    query_id: str
-
     session_id: Optional[str] = None
 
     question: str
@@ -50,14 +48,14 @@ class QueryResponse(BaseModel):
 
     sql_query: Optional[str] = None
 
-    sql_results: Optional[List[dict]] = None
+    sql_result: Optional[Any] = None
 
-    sources: List[SourceReference] = Field(default_factory=list)
+    retrieved_documents: List[dict] = Field(default_factory=list)
 
-    chart: Optional[ChartData] = None
+    analysis: Optional[str] = None
 
-    validation: Optional[ValidationResult] = None
+    chart: Optional[dict] = None
+
+    validation: Optional[str] = None
 
     status: Literal["success", "failed", "partial"] = "success"
-
-    error: Optional[str] = None

@@ -1,4 +1,6 @@
 
+import logging
+
 from fastapi import APIRouter, HTTPException, status
 
 from src.rag_data_agent.schemas.query_schema import QueryRequest
@@ -6,6 +8,8 @@ from src.rag_data_agent.schemas.response_schema import QueryResponse
 
 from src.rag_data_agent.graph.workflow import app
 
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(
     prefix="/api/chat",
@@ -82,6 +86,7 @@ def chat_with_agent(request: QueryRequest):
         ) from exc
 
     except Exception as exc:
+        logger.exception("Chat request failed")
 
         raise HTTPException(
             status_code=500,

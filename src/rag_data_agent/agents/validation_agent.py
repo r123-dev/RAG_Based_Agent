@@ -22,6 +22,16 @@ def validation_agent(state: AgentState) -> dict:
         or str(sql_result or "")
     )
 
+    if not answer or not str(answer).strip():
+        message = (
+            "I couldn't find enough information to answer that. "
+            "Try asking about uploaded data or documents, or provide more context."
+        )
+        return {
+            "validation_result": message,
+            "final_answer": message,
+        }
+
     evidence = f"""
     SQL results:
     {sql_result}

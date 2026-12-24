@@ -10,7 +10,7 @@ def route_after_supervisor(state: AgentState) -> str:
     agent_order = state.get("agent_order", [])
 
     if not agent_order:
-        return "validation"
+        return "end"
 
     return agent_order[0]
 

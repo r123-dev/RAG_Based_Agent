@@ -29,6 +29,15 @@ def supervisor_node(state: AgentState) -> AgentState:
         if agent in selected_set
     ]
 
+    if not agent_order:
+        return {
+            "selected_agents": [],
+            "agent_order": [],
+            "completed_agents": [],
+            "final_answer": result.get("direct_answer")
+            or "How can I help with your data or documents?",
+        }
+
     return {
         "selected_agents": agent_order,
         "agent_order": agent_order,

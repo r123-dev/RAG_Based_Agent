@@ -7,7 +7,7 @@ from src.rag_data_agent.config.settings import groq_api_key
 from src.rag_data_agent.graph.state import AgentState
 
 
-def Routing_decision(BaseModel):
+class RoutingDecision(BaseModel):
     agents: list[
         Literal["sql", "rag", "analysis", "research"]
     ] = Field(
@@ -18,12 +18,17 @@ def Routing_decision(BaseModel):
         description="Why these agents are needed"
     )
 
+    direct_answer: str = Field(
+        default="",
+        description="Answer for general questions that needs no specialist; at most three sentences",
+    )
+
 llm_model=ChatGroq(model="qwen/qwen3.8-27b", temperature=0, groq_api_key=groq_api_key)
 
 def supervisor_agent(state: AgentState) -> AgentState:
     question=state["question"]
 
-    router_llm=llm_model.with_structured_output(Routing_decision)
+    router_llm=llm_model.with_structured_output(RoutingDecision)
 
     prompt = f"""
     You are the supervisor of an autonomous data analysis system.
@@ -42,6 +47,8 @@ def supervisor_agent(state: AgentState) -> AgentState:
     - Use RAG for questions about uploaded documents.
     - Use analysis when calculations, trends, comparisons or insights are needed.
     - Use research only when external/current information is needed.
+    - Answer stable general-knowledge questions directly without selecting an agent.
+    - When no specialist is needed, leave agents empty and provide direct_answer in at most three complete sentences.
     - Select multiple agents when the question needs multiple sources.
     - Do not select analysis without a data or retrieval task that can provide its input.
     """
@@ -50,5 +57,6 @@ def supervisor_agent(state: AgentState) -> AgentState:
 
     return {
         "selected_agents": decision.agents,
-        "next_agent": decision.agents[0],
+        "next_agent": decision.agents[0] if decision.agents else "end",
+        "direct_answer": decision.direct_answer,
     }

@@ -2,7 +2,7 @@
 import os
 
 from tavily import TavilyClient
-from src.rag_data_agent.config import tavily_api
+from src.rag_data_agent.config.settings import tavily_api
 
 def get_tavily_client():
     """

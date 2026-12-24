@@ -1,5 +1,5 @@
 from langgraph.graph import StateGraph,START,END
-from langgraph.checkpoint import MemorySaver
+from langgraph.checkpoint.memory import MemorySaver
 from src.rag_data_agent.graph.state import AgentState
 from src.rag_data_agent.graph.nodes import (supervisor_node, sql_node, rag_node, analysis_node, research_node, validation_node)
 
@@ -19,21 +19,22 @@ graph.add_node("validation_node",validation_node)
 graph.add_edge(START,"supervisor_node")
 
 graph.add_conditional_edges("supervisor_node",route_after_supervisor,{
-    "sql": "sql",
-        "rag": "rag",
-        "research": "research",
-        "analysis": "analysis",
-        "validation": "validation"
+    "sql": "sql_node",
+    "rag": "rag_node",
+    "research": "research_node",
+    "analysis": "analysis_node",
+    "validation": "validation_node",
+    "end": END,
 })
 
 
 for agent in ["sql","rag","research","analysis"]:
     graph.add_conditional_edges(f"{agent}_node",route_after_agent,{
-        "sql": "sql",
-        "rag": "rag",
-        "research": "research",
-        "analysis": "analysis",
-        "validation": "validation"
+        "sql": "sql_node",
+        "rag": "rag_node",
+        "research": "research_node",
+        "analysis": "analysis_node",
+        "validation": "validation_node"
     })
 
 
