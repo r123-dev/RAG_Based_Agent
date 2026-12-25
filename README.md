@@ -488,18 +488,4 @@ For production deployment, implement the following:
 
 The goal of this project is to build an intelligent autonomous data analysis system that can understand user questions, dynamically select the required tools and agents, retrieve relevant information from structured and unstructured sources, perform analysis, and generate reliable answers.
 
-Instead of relying on a single LLM response, the platform uses a multi-agent workflow to divide complex tasks into specialized operations and combine their results.
-
----
-
-## 👨‍💻 Author
-
-**Your Name**
-
-GitHub: <YOUR_GITHUB_PROFILE_URL>
-
-LinkedIn: <YOUR_LINKEDIN_PROFILE_URL>
-
----
-
-⭐ If you find this project interesting, consider giving the repository a star!
+Instead of relying on a single LLM response, the platform uses a multi-agent workflow to divide complex tasks into specialized operations and combine their result
